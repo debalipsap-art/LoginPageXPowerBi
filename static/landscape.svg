@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1910 915" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#dfd3fe"/><stop offset=".25" stop-color="#f5e1ff"/><stop offset=".51" stop-color="#ffd7bd"/>
+  </linearGradient>
+  <path id="pine" d="M0 0L-6 20 -3 18 -9 32 -5 30 -11 44 -2 41 -2 52H2V41L11 44 5 30 9 32 3 18 6 20Z"/>
+  <g id="grove">
+    <use href="#pine"/><use href="#pine" x="20"/><use href="#pine" x="40"/><use href="#pine" x="60"/><use href="#pine" x="80"/>
+  </g>
+  <g id="row">
+    <use href="#grove"/><use href="#grove" x="100"/><use href="#grove" x="200"/><use href="#grove" x="300"/><use href="#grove" x="400"/>
+  </g>
+</defs>
+<rect width="1910" height="915" fill="url(#sky)"/>
+<circle cx="1472" cy="241" r="171" fill="#fff6df" opacity=".3"/>
+<circle cx="1472" cy="241" r="130" fill="#fff6df"/>
+<g fill="none" stroke="#665784" stroke-linecap="round">
+  <path d="M310 105Q326 105 333 116Q341 105 358 106" stroke-width="4"/>
+  <path d="M371 52Q382 52 387 60Q393 52 404 53" stroke-width="3"/>
+  <path d="M422 100Q430 100 434 105Q438 100 446 101" stroke-width="2"/>
+</g>
+<path fill="#d0b4df" d="M0 322L159 238 293 330 469 192 962 545 1190 441 1366 275 1499 352 1751 169 1910 332V915H0Z"/>
+<path fill="#b79fdb" d="M0 252L267 438 406 352 937 590 1338 455 1591 339 1671 363 1910 231V915H0Z"/>
+<path fill="#9585cd" d="M0 410Q195 449 431 578C735 750 1360 660 1910 373V915H0Z"/>
+<path fill="#786ab5" d="M0 515C303 524 711 846 1010 828Q1196 762 1392 655L1910 529V915H0Z"/>
+<g fill="#5e529f">
+<path d="M0 639Q220 730 501 731Q1000 954 1410 764L1910 603V915H0Z"/>
+<use href="#row" transform="matrix(1 .17 0 1.6 0 619)"/>
+<use href="#row" transform="matrix(1 .27 0 1.8 500 690)"/>
+<use href="#row" transform="matrix(1 -.16 0 2 1000 875)"/>
+<use href="#row" transform="matrix(1 -.28 0 1.7 1420 710)"/>
+</g>
+<g fill="#423976">
+<path d="M0 790Q210 860 473 790L980 970 1230 974 1650 760 1910 680V915H0Z"/>
+<use href="#row" transform="matrix(1 .04 0 1.6 0 756)"/>
+<use href="#row" transform="matrix(1 .34 0 1.6 460 760)"/>
+<use href="#row" transform="matrix(1 -.5 0 2 1230 937)"/>
+<use href="#row" transform="matrix(1 -.12 0 1.5 1650 692)"/>
+</g>
+</svg>

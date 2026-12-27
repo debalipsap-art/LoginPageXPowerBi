@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:100%;place-items:center;padding:16px;background:#dfd7ff url(landscape.svg) center/100% 100% fixed no-repeat;color:#201d3a;font:15px "Segoe UI",sans-serif}
+main{width:min(438px,100%);padding:38px 42px 36px;text-align:center;background:#fff;border-radius:25px;box-shadow:0 20px 80px #45277d29}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-1px}
+h1{font-size:32px;line-height:1.32;letter-spacing:-1.2px;margin:30px 0 8px;overflow-wrap:anywhere}
+p,footer{color:#65627e;margin:0 0 28px;line-height:1.45}
+label{display:block;text-align:left;font-size:14px;font-weight:600;margin-top:18px}
+input{display:block;width:100%;margin-top:7px;border:1px solid #dad9e8;border-radius:10px;padding:0 14px;height:49px;font:400 14px "Segoe UI",sans-serif;color:inherit;background:#edf3ff}
+input:focus{outline:3px solid #ede9ff;border-color:#6944de}
+button,a{cursor:pointer;text-decoration:none;border:none;background:none;font:600 14px "Segoe UI",sans-serif;color:#6044d5}
+.primary{display:flex;justify-content:center;align-items:center;gap:10px;background:#664bd9;color:white;border-radius:10px;width:100%;margin-top:25px;height:50px;font-size:15px;font-weight:700}
+.primary:hover{background:#5031c0}
+.password{position:relative}
+.password input{padding-right:48px}
+.eye{position:absolute;right:0;bottom:0;width:49px;height:49px;color:#77728d;padding:4px 0 0}
+input[type=password]+button .slash{display:none}
+span{font-size:21px}
+footer,.link{margin:24px 0 0;font-size:14px}
+footer a:hover,.link:hover{text-decoration:underline}
+[role]{margin:12px 0;color:#167353}
+[role=alert]{color:#b32542}
+.registration h1{margin-top:14px}
+.registration p{margin-bottom:14px}
+.registration label{margin-top:12px}
+@media(max-width:500px),(max-height:580px){
+main{padding:24px}
+h1{font-size:27px;margin-top:16px}
+p{margin-bottom:18px}
+}
