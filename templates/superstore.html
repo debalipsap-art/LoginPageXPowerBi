@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superstore | Summit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px "Segoe UI",Arial,sans-serif;background:#f8f3ef;color:#381e32}
+aside{background:#422038;color:white;position:fixed;inset:0 auto 0 0;width:216px;padding:30px 16px;overflow:auto;display:flex;flex-direction:column}
+button,select{font:inherit;cursor:pointer;border:1px solid #e6dce2;border-radius:9px;color:inherit;background:white;padding:10px 14px}button:hover,select:hover{outline:2px solid #d7859b}aside button{background:transparent;border:0;width:100%;color:white;text-align:left;font-weight:600;line-height:1.5;padding:14px;margin-bottom:7px;font-size:14px}
+aside button.active,#reset{background:#a53256;color:white}aside h2{font-size:23px;margin:2px 10px 30px}aside small{display:block;letter-spacing:2px;color:#dbbfce;margin:22px 9px 14px;font-size:11px;border-top:1px solid #69445c;padding-top:22px}
+.views button{font-size:13px;border:1px solid #795269;padding:11px;background:#502b43}.views button:before{content:'⚑';color:#f4bb83;margin-right:7px}.views .active{background:#973351}
+main{margin-left:216px;padding:24px 2.1%}header,.filters,.foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;font-size:14px;color:#75485a;border-bottom:1px solid #e7dbe0;padding-bottom:15px}h1{letter-spacing:-1px;font-size:29px;margin:22px 0 14px}
+.filters label{display:grid;gap:5px;color:#765b67;font-size:12px;font-weight:600}.filters select{font-size:14px;color:#371f31;min-width:135px}.filters{align-items:end}#reset{border:1px solid #a53256;font-size:14px}
+.cards,.charts{display:grid;gap:13px;margin-top:19px;grid-template-columns:repeat(4,1fr)}article{background:white;border:1px solid #eddfdf;padding:18px;border-radius:14px;min-width:0;box-shadow:0 3px 6px #47223204}
+.cards article{font-size:14px;color:#705762}.cards strong{display:block;font-size:clamp(20px,2vw,34px);margin-top:13px;letter-spacing:-.7px;color:#3d1e32}.charts{grid-template-columns:1.24fr 1fr 1fr}.charts article{padding:16px 10px 7px}h3{margin:0 5px 14px;font-size:15px}.plot{height:320px}.long .plot{height:446px}.long{grid-template-columns:1fr 1fr 1fr}.foot{margin-top:18px;color:#725865;font-size:13px;justify-content:space-between}
+#message{color:#983853}#identity{overflow-wrap:anywhere}aside footer{margin-top:auto;padding:26px 10px 0;color:#d6b2c8;font-size:12px}
+@media(max-width:1100px){.charts{grid-template-columns:1fr 1fr}.charts article:first-child{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){aside{position:static;width:auto;padding:12px}nav,.views{display:flex;gap:5px}aside h2{margin:4px 6px 10px}aside button,.views button{padding:7px;font-size:12px;margin:0}aside small{margin:6px;padding:4px;border:none}aside footer{display:none}main{margin:0;padding:14px}.charts{grid-template-columns:1fr}.cards article{padding:11px}.filters select{min-width:100px;padding:9px}h1{font-size:23px}.cards strong{font-size:19px}.cards{gap:6px}}
+</style></head>
+<body><aside><h2>Superstore</h2><nav><button>Sales Overview</button><button>Product &amp; Category Analysis</button><button>Customer &amp; Regional Analysis</button></nav>
+<small>SAVED VIEWS</small><div class="views"><button>2015 · South Furniture</button><button>2016 · South Furniture</button><button>2017 · South Furniture</button></div><footer>SUMMIT &nbsp; / &nbsp; ANALYTICS</footer></aside>
+<main><header><span id="identity">Welcome, {{ username }}!</span>
+{% if preview %}<span>Offline preview · Sample data</span>{% else %}
+<form method="post" action="/logout"><input type="hidden" name="token" value="{{ session.token }}"><button>Sign out</button></form>{% endif %}</header>
+<h1></h1><div class="filters"><label>Year<select id="year"><option value="">All years</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option></select></label>
+<label>Region<select id="region"><option value="">All regions</option><option>Central</option><option>East</option><option>South</option><option>West</option></select></label>
+<label>Category<select id="category"><option value="">All categories</option><option>Furniture</option><option>Office Supplies</option><option>Technology</option></select></label>
+<button id="reset">↺ Reset</button></div><p id="message" role="alert"></p>
+<div class="cards" aria-live="polite"></div><div class="charts"></div><div class="foot"><span>Sample Superstore &nbsp; / &nbsp; 2014–2017</span><span>Hover for details · Select a region or category on a chart to filter</span></div></main>
+{% if preview %}<script>{{ bundle|safe }}</script><script>const localData={{ snapshots|tojson }};</script>{% else %}<script src="/charts.js"></script>{% endif %}
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],tabs=all('nav button'),views=all('.views button'),filters=all('select')
+const money=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:2,minimumFractionDigits:2}),pct=x=>(x*100).toFixed(2)+'%',num=x=>x.toLocaleString('en-IN')
+const palette=['#9f3356','#d68188','#604066','#41968a'],config={responsive:true,displayModeBar:false}
+let page=0,seq=0
+function chart(title,rows,type='bar',filter=''){
+const box=document.createElement('article'),node=document.createElement('div'),label=document.createElement('h3');node.className='plot';label.textContent=title;box.append(label,node);$('.charts').append(box)
+const names=rows.map(r=>r[0]),values=rows.map(r=>r[1]),hover=rows.map(r=>r[0]+'<br>'+money(r[1]))
+let plot={type:'bar',x:names,y:values,marker:{color:palette[0]}},layout={margin:{t:12,l:54,r:12,b:48},font:{family:'Arial',size:11,color:'#604152'},xaxis:{type:'category',automargin:true},yaxis:{gridcolor:'#f0e7e9',rangemode:'tozero',tickformat:'~s'},showlegend:false}
+if(type==='area'){Object.assign(plot,{type:'scatter',mode:'lines+markers',fill:'tozeroy',fillcolor:'#f6dfe6',line:{color:palette[0],width:3}});layout.xaxis.tickangle=-45}
+if(type==='pie'){plot={type:'pie',labels:names,values,hole:.62,sort:false,textinfo:'percent',textposition:'inside',marker:{colors:palette}};layout={margin:{l:8,r:8,t:8,b:12},legend:{orientation:'h',x:.5,xanchor:'center',font:{size:11}},showlegend:true}}
+if(type==='h'){plot={type:'bar',orientation:'h',x:values,y:names.map((n,i)=>n.length>19?(i+1)+'. '+n.slice(0,15)+'…':n),marker:{color:values.map(x=>x<0?'#cc5934':palette[0])}};layout.yaxis={type:'category',autorange:'reversed',automargin:true};layout.xaxis={gridcolor:'#f0e7e9',tickformat:'~s',zerolinecolor:'#a68994'};layout.margin.l=5}
+plot.hovertext=hover;plot.hovertemplate='%{hovertext}<extra></extra>';Plotly.newPlot(node,[plot],layout,config)
+if(filter)node.on('plotly_click',e=>{let val=names[e.points[0].pointNumber],select=$('#'+filter);select.value=select.value===val?'':val;update()})
+}
+async function update(){
+const id=++seq,[year,region,category]=filters.map(s=>s.value)
+tabs.forEach((b,i)=>b.classList.toggle('active',i===page));views.forEach((b,i)=>b.classList.toggle('active',year==2015+i&&region==='South'&&category==='Furniture'))
+$('h1').textContent=tabs[page].textContent
+try{
+let d
+if(typeof localData!=='undefined')d=localData[[year,region,category].join('|')]
+else {let res=await fetch('/report-data?'+new URLSearchParams({year,region,category}));if(res.status===401){location.replace('/');return}if(!res.ok)throw Error();d=await res.json()}
+if(id!==seq)return
+$('#message').textContent=''
+let cards=[
+[['Total Sales',money(d.sales)],['Total Profit',money(d.profit)],['Total Orders',num(d.orders)],['Profit Margin',pct(d.margin)]],
+[['Product Sales',money(d.sales)],['Product Profit',money(d.profit)],['Total Quantity',num(d.quantity)],['Average Discount',pct(d.discount)]],
+[['Total Customers',num(d.customers)],['Regional Sales',money(d.sales)],['Average Order Value',money(d.aov)],['Avg. Shipping Days',d.days.toFixed(2)]]][page]
+$('.cards').innerHTML=cards.map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join('')
+all('.plot').forEach(p=>Plotly.purge(p));$('.charts').innerHTML='';$('.charts').classList.toggle('long',page===1)
+if(page===0){chart('Sales by Calendar Month',d.months.map((v,i)=>['Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i],v]),'area');chart('Sales by Category',d.categories,'pie','category')}
+if(page===1){chart('Top 10 Products by Sales',d.products,'h');chart('Sales by Sub-Category',d.sub,'h');chart('Profit by Sub-Category',d.subprofit,'h')}
+if(page===2){chart('Sales by Shipping Mode',d.shipping,'h');chart('Sales by Segment',d.segments,'pie')}
+if(page!==1)chart('Sales by Region',d.regions,'bar','region')
+$('.foot span:last-child').textContent=page===1?'Hover for full product names · Orange indicates a loss':'Hover for details · Click a region to filter'
+}catch(e){$('#message').textContent='Could not load the report. Refresh and try again.';console.error(e)}}
+tabs.forEach((b,i)=>b.onclick=()=>{page=i;update()});filters.forEach(s=>s.onchange=update)
+views.forEach((b,i)=>b.onclick=()=>{filters[0].value=2015+i;filters[1].value='South';filters[2].value='Furniture';update()})
+$('#reset').onclick=()=>{filters.forEach(s=>s.value='');update()};update()
+</script></body></html>

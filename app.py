@@ -12,7 +12,7 @@ app = Flask(__name__)
 app.config.update(SESSION_COOKIE_NAME="summit_session", SECRET_KEY=os.environ["SECRET_KEY"], SESSION_COOKIE_SAMESITE="Lax",
                   MAX_CONTENT_LENGTH=16384)
 database = os.environ["DATABASE_URL"]
-dashboard = os.getenv("POWERBI_URL") or "https://app.powerbi.com/"
+from analytics_summit import metrics, report_script
 
 with psycopg.connect(database) as db:
     db.execute("""CREATE TABLE IF NOT EXISTS portal_users (
@@ -80,6 +80,7 @@ def account():
 
 
 @app.get("/welcome")
+@app.get("/dashboard", endpoint="dashboard")
 def welcome():
     if "uid" not in session:
         return redirect("/")
@@ -89,7 +90,28 @@ def welcome():
     if not user:
         session.clear()
         return redirect("/")
-    return render_template("portal.html", username=user[0], dashboard=dashboard)
+    template = "superstore.html" if request.endpoint == "dashboard" else "welcome.html"
+    return render_template(template, username=user[0])
+
+
+@app.get("/report-data")
+def report_data():
+    if "uid" not in session:
+        abort(401)
+    with psycopg.connect(database) as db:
+        if not db.execute("SELECT 1 FROM portal_users WHERE id=%s", (session["uid"],)).fetchone():
+            session.clear()
+            abort(401)
+    try:
+        return metrics(*(request.args.get(k, "") for k in ("year", "region", "category")))
+    except ValueError:
+        abort(400)
+
+
+@app.get("/charts.js")
+def charts():
+    from flask import Response
+    return Response(report_script(), mimetype="application/javascript")
 
 
 @app.post("/logout")

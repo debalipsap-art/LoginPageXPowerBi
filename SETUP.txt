@@ -1,0 +1,13 @@
+Summit | Superstore dashboard update
+Use the Summit project containing local_db.py and templates/portal.html.
+Back up that folder. Extract this ZIP separately and copy its contents into the project root, merging templates and replacing matching files. Keep your existing portal.html, static assets, local_db.py and .env.
+Run in VS Code PowerShell from that folder with the existing Python environment
+python -m pip install -r requirements.txt
+python local_db.py
+python test_flow.py
+python app.py
+
+Open http://127.0.0.1:5178/ and sign in. Register first if needed.
+Successful login opens /welcome. Click Open Power BI Dashboard to visit /dashboard. Sign out and revisit /welcome to check access.
+Ctrl+C stops Flask. Keep .env, database files and private data out of Git.
+This is a fixed Superstore sample dataset. Each signed-in user sees all rows in aggregate. Restrict registration and authorization before using company data.
