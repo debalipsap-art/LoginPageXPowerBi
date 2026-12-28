@@ -1,23 +1,31 @@
-# Summit
+# Summit Analytics Dashboard
 
-Run these commands in PowerShell from the project folder.
+Summit lets registered users explore Superstore sales, profitability and customer trends for 2014–2017. Flask authenticates users against PostgreSQL. Pandas reads the bundled CSV and Plotly draws three interactive views in the browser.
+
+**Scope** — Anyone can register and see the same aggregates. Use sample data only. The **Open Power BI Dashboard** button opens `/dashboard`. The earlier `POWERBI_URL` instruction is obsolete. This version requires no external report.
+
+## Quick start on Windows
+
+From the project folder in PowerShell with Python 3.13, PostgreSQL 19 and a fresh local setup, run
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python local_db.py
 python app.py
 ```
 
-Open http://127.0.0.1:5178/ and register. Use Ctrl+C to stop Flask.
-
-The local helper uses PostgreSQL 19 on Windows. Set PG_BIN for another installation. Run the helper again after reboot. Keep .env and .pgdata private. To stop PostgreSQL run:
+Visit http://127.0.0.1:5178/ and register, sign in and open the dashboard. Expect 5,009 orders with all filters cleared. Stop Flask with Ctrl+C. Run the helper again after reboot. Set `PG_BIN` for a different installation. Stop only the helper-managed server with
 
 ```powershell
 & 'C:\Program Files\PostgreSQL\19\bin\pg_ctl.exe' -D .pgdata stop
 ```
 
-For an existing database, skip local_db.py and create .env with DATABASE_URL and a random SECRET_KEY. The database user needs permission to create the portal_users table.
+Already have a database? Skip the helper. Supply `DATABASE_URL` and a random `SECRET_KEY` privately and grant table creation rights. Keep local settings and database files private. See [local setup](docs/LOCAL_SETUP.md) or [Docker Compose](docs/DOCKER_COMPOSE.md) for the container alternative on port 8080.
 
-Set POWERBI_URL in .env to the shared report URL and restart Flask. Power BI manages report permissions separately.
+## Explore the project
 
-Run python test_flow.py with the database running. This project uses Flask's local development server.
+- [Documentation index](docs/INDEX.md) · [User manual](docs/USER_MANUAL.md) · [Demo](docs/DEMO_GUIDE.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Testing with an isolated database](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Agent instructions](AGENTS.md)
