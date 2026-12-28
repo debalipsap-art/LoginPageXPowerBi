@@ -12,7 +12,7 @@
 <a class="primary" href="{{ dashboard }}" target="_blank" rel="noopener noreferrer">Open Power BI dashboard &nearr;</a>
 <form method="post" action="/logout"><input type="hidden" name="token" value="{{ session.token }}"><button class="link">Sign out</button></form>
 {% else %}
-<h1>{{ 'Create account' if register else 'Gracias de Summit mi Amigo' }}</h1>
+<h1>{{ 'Create account' if register else 'Welcome to Summit Analytics' }}</h1>
 <p>{{ 'Register to access your dashboard.' if register else 'Sign in to your account to continue.' }}</p>
 {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}
