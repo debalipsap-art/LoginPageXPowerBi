@@ -1,0 +1,38 @@
+name: Summit Docker
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: summit_test
+          POSTGRES_PASSWORD: ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Summit image
+        run: docker build -t summit:ci .
+      - name: Check login page and dashboard redirect
+        run: |
+          docker run -d --name summit --network host \
+            -e SECRET_KEY="$(openssl rand -hex 32)" \
+            -e DATABASE_URL=postgresql://postgres:ci_only@127.0.0.1:5432/summit_test \
+            summit:ci
+          trap 'docker logs summit; docker rm -f summit' EXIT
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:10000/ -o /tmp/login.html
+          grep -qi 'password' /tmp/login.html
+          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/dashboard)" = 302

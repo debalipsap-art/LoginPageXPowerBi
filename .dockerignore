@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!analytics_summit.py
+!templates/
+!templates/**
+!static/
+!static/**
+!data/
+!data/superstore.csv
+**/.env*
+**/.pgdata
+**/__pycache__
