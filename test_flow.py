@@ -18,7 +18,7 @@ def test_flow():
         assert b"Incorrect" in client.post("/", data=dict(data,password="wrong")).data
         assert client.post("/", data=data).location == "/welcome"
         page = client.get("/welcome").data
-        assert b"Welcome, Sam!" in page and b"Open Power BI Dashboard" in page
+        assert b"Welcome to Summit, Sam!" in page and b"Open Power BI Dashboard" in page
         assert b'href="/dashboard"' in page and b"report-data" not in page
         assert b"Superstore" in client.get("/dashboard").data
         assert client.get("/report-data").json["orders"] == 5009
