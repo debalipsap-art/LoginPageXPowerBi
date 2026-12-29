@@ -8,7 +8,21 @@ from flask import Flask, abort, flash, redirect, render_template, request, sessi
 from werkzeug.security import check_password_hash, generate_password_hash
 
 load_dotenv()
+ENVIRONMENT_LABELS = {
+    "local": "LOCAL",
+    "development": "DEV",
+    "staging": "STAGE",
+    "production": "PROD",
+}
+
+
+def read_environment():
+    value = os.getenv("APP_ENV", "local").strip().lower()
+    return value if value in ENVIRONMENT_LABELS else "local"
+
+
 app = Flask(__name__)
+app.config["APP_ENV"] = read_environment()
 app.config.update(SESSION_COOKIE_NAME="summit_session", SECRET_KEY=os.environ["SECRET_KEY"], SESSION_COOKIE_SAMESITE="Lax",
                   MAX_CONTENT_LENGTH=16384)
 database = os.environ["DATABASE_URL"]
@@ -19,6 +33,12 @@ with psycopg.connect(database) as db:
         id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
         username varchar(60) NOT NULL, email varchar(254) UNIQUE NOT NULL,
         password_hash text NOT NULL)""")
+
+
+@app.context_processor
+def environment_context():
+    environment = app.config["APP_ENV"]
+    return dict(app_env=environment, environment_label=ENVIRONMENT_LABELS[environment])
 
 
 @app.before_request

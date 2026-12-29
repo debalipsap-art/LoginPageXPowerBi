@@ -19,6 +19,7 @@ services:
     ports:
       - "127.0.0.1:8080:10000"
     environment:
+      APP_ENV: "${APP_ENV:-local}"
       DATABASE_URL: postgresql://summit:${DOCKER_DB_PASSWORD:?required}@database:5432/summitdb
       SECRET_KEY: ${DOCKER_SECRET_KEY:?required}
     depends_on:
