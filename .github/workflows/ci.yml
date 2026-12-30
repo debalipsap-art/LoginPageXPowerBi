@@ -2,10 +2,17 @@ name: Summit Dashboard CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - dev
+      - stage
+      - main
 
   pull_request:
-    branches: [main]
+    branches:
+      - dev
+      - stage
+      - main
+
 
   workflow_dispatch:
 

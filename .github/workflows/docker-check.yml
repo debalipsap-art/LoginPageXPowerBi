@@ -1,9 +1,17 @@
 name: Summit Docker
 on:
   push:
-    branches: [main]
+    branches:
+      - dev
+      - stage
+      - main
+
   pull_request:
-    branches: [main]
+    branches:
+      - dev
+      - stage
+      - main
+
   workflow_dispatch:
 permissions:
   contents: read

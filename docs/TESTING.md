@@ -19,6 +19,8 @@ python test_flow.py
 
 ## Coverage
 
+The same command checks environment defaults, normalization, invalid values and all four labels on login and registration. It also checks the active badge on welcome and dashboard. See [environment settings](ENVIRONMENT_VARIABLES.md).
+
 The scenario checks anonymous redirects, registration page, weak input, successful registration, duplicate rejection, failed and successful sign-in, personalized greeting, internal link, dashboard title, full order count, invalid region, missing logout token, successful logout and subsequent denial.
 
 ## Additional manual checks

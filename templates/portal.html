@@ -4,7 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ 'Welcome' if username else 'Create account' if register else 'Sign in' }} | Summit</title>
 <link rel="stylesheet" href="/static/style.css">
-<body>
+<link rel="stylesheet" href="/static/environment.css">
+<body class="account-page">
+{% include "_environment.html" %}
 <main{% if register %} class="registration"{% endif %}>
 <div class="brand"><svg width="37" height="30" viewBox="0 0 46 34" aria-hidden="true"><path fill="#654be0" d="M0 34 19 0 25 11 12 34ZM18 34 31 9 45 34H35L31 26 27 34Z"/></svg>Summit</div>
 {% if username %}
